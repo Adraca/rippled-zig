@@ -385,6 +385,8 @@ test "payment transaction creation" {
 
 test "payment transaction serialization is canonical" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
+    
     var payment = PaymentTransaction.create(
         [_]u8{0x01} ** 20,
         [_]u8{0x02} ** 20,
@@ -400,12 +402,14 @@ test "payment transaction serialization is canonical" {
 
     try expectSerializedHex(
         serialized,
-        "12000024000000012e0000000761400000000000006468400000000000000a8114010101010101010101010101010101010101010183140202020202020202020202020202020202020202",
+        fixtures.Fixtures.payment_serialization.hex,
     );
 }
 
 test "account set serialization is canonical" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
+    
     var tx = AccountSetTransaction.create(
         [_]u8{0x03} ** 20,
         10,
@@ -421,7 +425,7 @@ test "account set serialization is canonical" {
 
     try expectSerializedHex(
         serialized,
-        "1200032400000002250000000226000000012b0000000768400000000000000a81140303030303030303030303030303030303030303",
+        fixtures.Fixtures.account_set_serialization.hex,
     );
 }
 
@@ -444,6 +448,8 @@ test "offer create transaction validation" {
 
 test "offer create serialization is canonical" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
+    
     var tx = OfferCreateTransaction.create(
         [_]u8{0x04} ** 20,
         types.Amount.fromXRP(200),
@@ -459,7 +465,7 @@ test "offer create serialization is canonical" {
 
     try expectSerializedHex(
         serialized,
-        "12000724000000032a000000096140000000000000c862400000000000012c68400000000000000a81140404040404040404040404040404040404040404",
+        fixtures.Fixtures.offer_create_serialization.hex,
     );
 }
 
@@ -478,6 +484,8 @@ test "offer cancel transaction validation" {
 
 test "offer cancel serialization is canonical" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
+    
     const tx = OfferCancelTransaction.create(
         [_]u8{0x05} ** 20,
         55,
@@ -491,6 +499,6 @@ test "offer cancel serialization is canonical" {
 
     try expectSerializedHex(
         serialized,
-        "1200082400000004290000003768400000000000000a81140505050505050505050505050505050505050505",
+        fixtures.Fixtures.offer_cancel_serialization.hex,
     );
 }

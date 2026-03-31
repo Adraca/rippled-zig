@@ -1166,14 +1166,13 @@ test "round-trip: serialize then deserialize OfferCancel" {
 
 test "deserialize from known fixture hex (payment_basic)" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
 
-    const hex = "12000024000000012e0000000761400000000000006468400000000000000a8114010101010101010101010101010101010101010183140202020202020202020202020202020202020202";
-    var bin: [75]u8 = undefined;
-    for (0..75) |i| {
-        bin[i] = std.fmt.parseInt(u8, hex[i * 2 .. i * 2 + 2], 16) catch unreachable;
-    }
+    const hex = fixtures.Fixtures.payment_basic.hex;
+    const bin = try fixtures.Fixtures.getBytes(allocator, hex);
+    defer allocator.free(bin);
 
-    var deser = CanonicalDeserializer.init(allocator, &bin);
+    var deser = CanonicalDeserializer.init(allocator, bin);
     const tx = try deser.deserialize();
     defer CanonicalDeserializer.freeTransactionJSON(allocator, &tx);
 
@@ -1190,15 +1189,13 @@ test "deserialize from known fixture hex (payment_basic)" {
 
 test "deserialize from known fixture hex (account_set_with_flags)" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
 
-    const hex = "1200032400000002250000000226000000012b0000000768400000000000000a81140303030303030303030303030303030303030303";
-    const expected_len = 54;
-    var bin: [expected_len]u8 = undefined;
-    for (0..expected_len) |i| {
-        bin[i] = std.fmt.parseInt(u8, hex[i * 2 .. i * 2 + 2], 16) catch unreachable;
-    }
+    const hex = fixtures.Fixtures.account_set_with_flags.hex;
+    const bin = try fixtures.Fixtures.getBytes(allocator, hex);
+    defer allocator.free(bin);
 
-    var deser = CanonicalDeserializer.init(allocator, &bin);
+    var deser = CanonicalDeserializer.init(allocator, bin);
     const tx = try deser.deserialize();
     defer CanonicalDeserializer.freeTransactionJSON(allocator, &tx);
 
@@ -1215,15 +1212,13 @@ test "deserialize from known fixture hex (account_set_with_flags)" {
 
 test "deserialize from known fixture hex (offer_create_with_expiration)" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
 
-    const hex = "12000724000000032a000000096140000000000000c862400000000000012c68400000000000000a81140404040404040404040404040404040404040404";
-    const expected_len = 62;
-    var bin: [expected_len]u8 = undefined;
-    for (0..expected_len) |i| {
-        bin[i] = std.fmt.parseInt(u8, hex[i * 2 .. i * 2 + 2], 16) catch unreachable;
-    }
+    const hex = fixtures.Fixtures.offer_create_with_expiration.hex;
+    const bin = try fixtures.Fixtures.getBytes(allocator, hex);
+    defer allocator.free(bin);
 
-    var deser = CanonicalDeserializer.init(allocator, &bin);
+    var deser = CanonicalDeserializer.init(allocator, bin);
     const tx = try deser.deserialize();
     defer CanonicalDeserializer.freeTransactionJSON(allocator, &tx);
 
@@ -1240,15 +1235,13 @@ test "deserialize from known fixture hex (offer_create_with_expiration)" {
 
 test "deserialize from known fixture hex (offer_cancel)" {
     const allocator = std.testing.allocator;
+    const fixtures = @import("fixtures.zig");
 
-    const hex = "1200082400000004290000003768400000000000000a81140505050505050505050505050505050505050505";
-    const expected_len = 44;
-    var bin: [expected_len]u8 = undefined;
-    for (0..expected_len) |i| {
-        bin[i] = std.fmt.parseInt(u8, hex[i * 2 .. i * 2 + 2], 16) catch unreachable;
-    }
+    const hex = fixtures.Fixtures.offer_cancel.hex;
+    const bin = try fixtures.Fixtures.getBytes(allocator, hex);
+    defer allocator.free(bin);
 
-    var deser = CanonicalDeserializer.init(allocator, &bin);
+    var deser = CanonicalDeserializer.init(allocator, bin);
     const tx = try deser.deserialize();
     defer CanonicalDeserializer.freeTransactionJSON(allocator, &tx);
 
